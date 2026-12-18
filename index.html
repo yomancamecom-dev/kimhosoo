@@ -21,10 +21,1470 @@
       href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
+    <style>
+      :root {
+        --font-sans: 'Plus Jakarta Sans', 'IBM Plex Sans KR', -apple-system,
+          BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+        --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo,
+          monospace;
+        --bg-canvas: #f8fafc;
+        --bg-surface: #ffffff;
+        --bg-subtle: #f1f5f9;
+        --border-color: #e2e8f0;
+        --border-input: #cbd5e1;
+        --text-primary: #0f172a;
+        --text-secondary: #475569;
+        --text-muted: #64748b;
+        --accent-blue: #2563eb;
+        --btn-dark: #0f172a;
+        --btn-dark-hover: #1e293b;
+        --emerald-text: #065f46;
+        --emerald-icon: #047857;
+        --emerald-bg: rgba(236, 253, 245, 0.85);
+        --emerald-border: #a7f3d0;
+        --amber-text: #92400e;
+        --amber-icon: #b45309;
+        --amber-bg: rgba(255, 251, 235, 0.85);
+        --amber-border: #fde68a;
+        --red-text: #991b1b;
+        --red-icon: #b91c1c;
+        --red-bg: rgba(254, 242, 242, 0.85);
+        --red-border: #fecaca;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: var(--font-sans);
+        background-color: var(--bg-canvas);
+        color: var(--text-primary);
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      .font-numeric {
+        font-family: var(--font-mono);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .hidden {
+        display: none !important;
+      }
+
+      /* 상단 제목 줄 */
+      .top-header {
+        background-color: var(--bg-surface);
+        border-bottom: 1px solid var(--border-color);
+      }
+
+      .header-inner {
+        max-width: 1024px;
+        margin: 0 auto;
+        padding: 0 24px;
+        height: 64px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .app-title {
+        margin: 0;
+        font-size: 18px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        color: var(--text-primary);
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      .creator-label {
+        font-size: 14px;
+        font-weight: 600;
+        color: #334155;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      @media (max-width: 480px) {
+        .header-inner {
+          padding: 0 16px;
+        }
+        .app-title {
+          font-size: 15px;
+        }
+        .creator-label {
+          font-size: 13px;
+        }
+      }
+
+      /* 본문 컨테이너 */
+      .main-container {
+        flex: 1;
+        width: 100%;
+        max-width: 1024px;
+        margin: 0 auto;
+        padding: 36px 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 32px;
+      }
+
+      @media (max-width: 480px) {
+        .main-container {
+          padding: 24px 16px;
+        }
+      }
+
+      .workspace-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 24px;
+        align-items: stretch;
+      }
+
+      @media (min-width: 1024px) {
+        .workspace-grid {
+          grid-template-columns: repeat(12, minmax(0, 1fr));
+        }
+        .input-panel {
+          grid-column: span 5 / span 5;
+        }
+        .result-panel {
+          grid-column: span 7 / span 7;
+        }
+      }
+
+      .card {
+        background-color: var(--bg-surface);
+        border: 1px solid var(--border-color);
+        border-radius: 12px;
+        padding: 24px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      .panel-header {
+        padding-bottom: 16px;
+        margin-bottom: 24px;
+        border-bottom: 1px solid var(--border-color);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .panel-title {
+        margin: 0;
+        font-size: 16px;
+        font-weight: 700;
+        color: var(--text-primary);
+      }
+
+      .panel-subtitle {
+        margin: 2px 0 0;
+        font-size: 12px;
+        color: var(--text-muted);
+      }
+
+      .btn-ghost {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 10px;
+        font-family: inherit;
+        font-size: 12px;
+        font-weight: 500;
+        color: var(--text-secondary);
+        background: transparent;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: background-color 0.15s ease, color 0.15s ease;
+      }
+
+      .btn-ghost:hover {
+        background-color: var(--bg-subtle);
+        color: var(--text-primary);
+      }
+
+      .btn-ghost:focus-visible {
+        outline: 2px solid var(--accent-blue);
+        outline-offset: 2px;
+      }
+
+      .btn-ghost-danger:hover {
+        background-color: #fef2f2;
+        color: #b91c1c;
+      }
+
+      /* 폼 입력 */
+      .sales-form {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .field-label {
+        display: block;
+        font-size: 14px;
+        font-weight: 600;
+        color: #1e293b;
+        margin-bottom: 6px;
+      }
+
+      .input-wrap {
+        position: relative;
+      }
+
+      .number-input {
+        width: 100%;
+        height: 44px;
+        padding: 0 54px 0 14px;
+        text-align: right;
+        font-family: var(--font-mono);
+        font-variant-numeric: tabular-nums;
+        font-size: 16px;
+        color: var(--text-primary);
+        background-color: var(--bg-surface);
+        border: 1px solid var(--border-input);
+        border-radius: 8px;
+        transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      }
+
+      .number-input::placeholder {
+        font-family: var(--font-sans);
+        color: #94a3b8;
+      }
+
+      .number-input:focus {
+        outline: none;
+        border-color: var(--accent-blue);
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+      }
+
+      .unit-suffix {
+        position: absolute;
+        right: 14px;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 12px;
+        font-weight: 500;
+        color: var(--text-muted);
+        pointer-events: none;
+      }
+
+      .submit-wrap {
+        padding-top: 6px;
+      }
+
+      .btn-primary {
+        width: 100%;
+        height: 48px;
+        padding: 0 20px;
+        background-color: var(--btn-dark);
+        color: #ffffff;
+        font-family: inherit;
+        font-size: 14px;
+        font-weight: 600;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: background-color 0.15s ease;
+      }
+
+      .btn-primary:hover {
+        background-color: var(--btn-dark-hover);
+      }
+
+      .btn-primary:active {
+        background-color: #020617;
+      }
+
+      .btn-primary:focus-visible {
+        outline: 2px solid var(--accent-blue);
+        outline-offset: 2px;
+      }
+
+      /* 달성률 텍스트 */
+      .rate-badge {
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--text-secondary);
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      /* 초기 안내 상태 */
+      .empty-state {
+        padding: 28px 0;
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+      }
+
+      .empty-lead {
+        text-align: center;
+      }
+
+      .empty-lead-title {
+        margin: 0;
+        font-size: 14px;
+        font-weight: 600;
+        color: #1e293b;
+      }
+
+      .empty-lead-desc {
+        margin: 6px 0 0;
+        font-size: 12px;
+        color: var(--text-muted);
+      }
+
+      .criteria-box {
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+        overflow: hidden;
+      }
+
+      .criteria-row {
+        padding: 12px 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        font-size: 13px;
+      }
+
+      .criteria-row + .criteria-row {
+        border-top: 1px solid var(--border-color);
+      }
+
+      .criteria-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+
+      .criteria-desc {
+        color: var(--text-secondary);
+        font-size: 13px;
+        text-align: right;
+      }
+
+      /* 오류 안내 상태 */
+      .error-box {
+        padding: 40px 24px;
+        background-color: #fef2f2;
+        border: 1px solid #fecaca;
+        border-radius: 8px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 10px;
+      }
+
+      .error-title {
+        margin: 0;
+        font-size: 18px;
+        font-weight: 700;
+        color: #b91c1c;
+      }
+
+      .error-desc {
+        margin: 0;
+        font-size: 14px;
+        color: rgba(185, 28, 28, 0.9);
+        max-width: 360px;
+      }
+
+      /* 판정 결과 영역 */
+      .result-content {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+      }
+
+      .verdict-banner {
+        padding: 20px;
+        border-radius: 8px;
+        border: 1px solid transparent;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      @media (min-width: 640px) {
+        .verdict-banner {
+          flex-direction: row;
+          align-items: center;
+          justify-content: space-between;
+        }
+      }
+
+      .verdict-banner.is-achieved {
+        background-color: var(--emerald-bg);
+        border-color: var(--emerald-border);
+      }
+
+      .verdict-banner.is-near {
+        background-color: var(--amber-bg);
+        border-color: var(--amber-border);
+      }
+
+      .verdict-banner.is-short {
+        background-color: var(--red-bg);
+        border-color: var(--red-border);
+      }
+
+      .expected-label {
+        font-size: 12px;
+        font-weight: 500;
+        color: var(--text-secondary);
+        margin-bottom: 4px;
+      }
+
+      .expected-value {
+        font-size: 34px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        color: var(--text-primary);
+        line-height: 1.15;
+      }
+
+      .expected-unit {
+        font-family: var(--font-sans);
+        font-size: 18px;
+        font-weight: 600;
+        color: var(--text-secondary);
+        margin-left: 4px;
+      }
+
+      .judgment-col {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      @media (min-width: 640px) {
+        .judgment-col {
+          align-items: flex-end;
+        }
+      }
+
+      .judgment-heading {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .judgment-text {
+        font-size: 20px;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+
+      .text-achieved {
+        color: var(--emerald-text);
+      }
+      .text-near {
+        color: var(--amber-text);
+      }
+      .text-short {
+        color: var(--red-text);
+      }
+
+      .shortfall-text {
+        margin: 0;
+        font-size: 14px;
+        font-weight: 600;
+        color: #1e293b;
+      }
+
+      /* 진행 바 */
+      .progress-section {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .progress-meta {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        font-size: 12px;
+        color: var(--text-secondary);
+      }
+
+      .progress-track {
+        position: relative;
+        height: 12px;
+        background-color: var(--bg-subtle);
+        border: 1px solid var(--border-color);
+        border-radius: 999px;
+        overflow: hidden;
+      }
+
+      .progress-fill-current {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        background-color: #1e293b;
+        transition: width 0.2s ease;
+      }
+
+      .progress-fill-additional {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        background-color: var(--accent-blue);
+        transition: left 0.2s ease, width 0.2s ease;
+      }
+
+      .progress-marker-90 {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 90%;
+        width: 2px;
+        background-color: #d97706;
+        z-index: 2;
+      }
+
+      .progress-legend {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px 20px;
+        font-size: 12px;
+        color: var(--text-secondary);
+      }
+
+      .legend-item {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .legend-swatch {
+        width: 10px;
+        height: 10px;
+        border-radius: 2px;
+        display: inline-block;
+      }
+
+      .legend-line {
+        width: 2px;
+        height: 12px;
+        background-color: #d97706;
+        display: inline-block;
+      }
+
+      /* 세부 요약 표 */
+      .breakdown-list {
+        border-top: 1px solid var(--border-color);
+        font-size: 14px;
+      }
+
+      .breakdown-row {
+        padding: 10px 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .breakdown-row + .breakdown-row {
+        border-top: 1px solid #f1f5f9;
+      }
+
+      .breakdown-label {
+        color: var(--text-secondary);
+      }
+
+      .breakdown-label.is-strong {
+        font-weight: 600;
+        color: var(--text-primary);
+      }
+
+      .breakdown-val {
+        font-weight: 500;
+        color: #1e293b;
+      }
+
+      .breakdown-val.is-target {
+        font-weight: 600;
+        color: var(--text-primary);
+      }
+
+      .breakdown-val.is-add {
+        color: #1d4ed8;
+      }
+
+      .breakdown-val.is-total {
+        font-weight: 700;
+        color: var(--text-primary);
+      }
+
+      /* 최근 판정 내역 테이블 */
+      .history-card {
+        background-color: var(--bg-surface);
+        border: 1px solid var(--border-color);
+        border-radius: 12px;
+        overflow: hidden;
+      }
+
+      .history-header {
+        padding: 16px 24px;
+        border-bottom: 1px solid var(--border-color);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .history-title {
+        margin: 0;
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--text-primary);
+      }
+
+      .table-scroll {
+        overflow-x: auto;
+      }
+
+      .history-table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: left;
+        font-size: 14px;
+      }
+
+      .history-table th {
+        padding: 10px 16px;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--text-secondary);
+        background-color: #f8fafc;
+        border-bottom: 1px solid var(--border-color);
+        white-space: nowrap;
+      }
+
+      .history-table td {
+        padding: 10px 16px;
+        border-bottom: 1px solid #f1f5f9;
+        white-space: nowrap;
+      }
+
+      .history-table tbody tr:last-child td {
+        border-bottom: none;
+      }
+
+      .history-table tbody tr:hover {
+        background-color: #f8fafc;
+      }
+
+      .text-right {
+        text-align: right;
+      }
+
+      .history-time {
+        font-size: 12px;
+        color: var(--text-muted);
+      }
+
+      .history-status {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 12px;
+        font-weight: 600;
+      }
+
+      .icon {
+        display: inline-block;
+        flex-shrink: 0;
+        vertical-align: middle;
+      }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <!-- 상단 제목 줄: 왼쪽 제목+유형, 오른쪽 끝 제작자 고정 표기 -->
+    <header class="top-header">
+      <div class="header-inner">
+        <h1 class="app-title">월 목표 매출 달성 판정기(C형)</h1>
+        <span class="creator-label">제작자: 김호수</span>
+      </div>
+    </header>
+
+    <!-- 본문 워크스페이스 -->
+    <main class="main-container">
+      <div class="workspace-grid">
+        <!-- 왼쪽: 매출 입력 패널 -->
+        <section class="card input-panel">
+          <div>
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">매출 입력</h2>
+                <p class="panel-subtitle">모든 금액은 만원 단위로 입력합니다</p>
+              </div>
+              <button type="button" id="reset-btn" class="btn-ghost">
+                <svg
+                  class="icon"
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                  <path d="M3 3v5h5" />
+                </svg>
+                <span>초기화</span>
+              </button>
+            </div>
+
+            <form id="sales-form" class="sales-form" novalidate>
+              <div>
+                <label for="monthly-target" class="field-label">
+                  월 목표 매출
+                </label>
+                <div class="input-wrap">
+                  <input
+                    id="monthly-target"
+                    type="text"
+                    inputmode="decimal"
+                    placeholder="예: 5000"
+                    class="number-input"
+                  />
+                  <span class="unit-suffix">만원</span>
+                </div>
+              </div>
+
+              <div>
+                <label for="current-sales" class="field-label">
+                  현재 달성 매출
+                </label>
+                <div class="input-wrap">
+                  <input
+                    id="current-sales"
+                    type="text"
+                    inputmode="decimal"
+                    placeholder="예: 3800"
+                    class="number-input"
+                  />
+                  <span class="unit-suffix">만원</span>
+                </div>
+              </div>
+
+              <div>
+                <label for="additional-contract" class="field-label">
+                  추가 계약 매출
+                </label>
+                <div class="input-wrap">
+                  <input
+                    id="additional-contract"
+                    type="text"
+                    inputmode="decimal"
+                    placeholder="예: 900"
+                    class="number-input"
+                  />
+                  <span class="unit-suffix">만원</span>
+                </div>
+              </div>
+
+              <div class="submit-wrap">
+                <button type="submit" class="btn-primary">계산하기</button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <!-- 오른쪽: 판정 결과 패널 -->
+        <section class="card result-panel" aria-live="polite">
+          <div>
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">판정 결과</h2>
+                <p class="panel-subtitle">
+                  예상 총매출과 월 목표 달성 여부를 판정합니다
+                </p>
+              </div>
+              <span id="achievement-rate" class="rate-badge font-numeric hidden">
+                달성률 0.0%
+              </span>
+            </div>
+
+            <!-- 초기 안내 상태 -->
+            <div id="empty-state" class="empty-state">
+              <div class="empty-lead">
+                <p class="empty-lead-title">
+                  왼쪽 입력칸에 매출 금액을 입력한 후 계산하기를 눌러주세요
+                </p>
+                <p class="empty-lead-desc">
+                  예상 총매출(현재 달성 매출 + 추가 계약 매출)을 계산해 아래
+                  기준으로 판정합니다.
+                </p>
+              </div>
+
+              <div class="criteria-box">
+                <div class="criteria-row">
+                  <span class="criteria-label text-achieved">
+                    <svg
+                      class="icon"
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="#047857"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <circle cx="12" cy="12" r="10" />
+                      <path d="m9 12 2 2 4-4" />
+                    </svg>
+                    목표 달성
+                  </span>
+                  <span class="criteria-desc">
+                    예상 총매출 ≥ 월 목표 매출 (부족분 미표시)
+                  </span>
+                </div>
+                <div class="criteria-row">
+                  <span class="criteria-label text-near">
+                    <svg
+                      class="icon"
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="#b45309"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <polyline points="22 7 13.5 15.5 8.5 10.5 2 17" />
+                      <polyline points="16 7 22 7 22 13" />
+                    </svg>
+                    목표 근접
+                  </span>
+                  <span class="criteria-desc">
+                    월 목표 매출의 90% 이상 ~ 100% 미만 (부족분 안내)
+                  </span>
+                </div>
+                <div class="criteria-row">
+                  <span class="criteria-label text-short">
+                    <svg
+                      class="icon"
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="#b91c1c"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"
+                      />
+                      <path d="M12 9v4" />
+                      <path d="M12 17h.01" />
+                    </svg>
+                    목표 미달
+                  </span>
+                  <span class="criteria-desc">
+                    월 목표 매출의 90% 미만 (부족분 안내)
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 오류 안내 상태 -->
+            <div id="error-state" class="error-box hidden" role="alert">
+              <svg
+                class="icon"
+                width="36"
+                height="36"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="#dc2626"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="12" r="10" />
+                <line x1="12" x2="12" y1="8" y2="12" />
+                <line x1="12" x2="12.01" y1="16" y2="16" />
+              </svg>
+              <p class="error-title">값을 확인해 주세요</p>
+              <p class="error-desc">
+                빈칸이 있거나 음수(0 미만)가 입력되었습니다. 세 항목 모두 0 이상의
+                숫자를 입력한 뒤 다시 계산하기를 눌러주세요.
+              </p>
+            </div>
+
+            <!-- 계산 결과 상태 -->
+            <div id="result-state" class="result-content hidden">
+              <div id="verdict-banner" class="verdict-banner is-achieved">
+                <div>
+                  <div class="expected-label">예상 총매출</div>
+                  <div class="expected-value font-numeric">
+                    <span id="expected-total-value">0</span>
+                    <span class="expected-unit">만원</span>
+                  </div>
+                </div>
+
+                <div class="judgment-col">
+                  <div class="judgment-heading">
+                    <span id="judgment-icon"></span>
+                    <span id="judgment-label" class="judgment-text"></span>
+                  </div>
+                  <p
+                    id="shortfall-message"
+                    class="shortfall-text font-numeric hidden"
+                  ></p>
+                </div>
+              </div>
+
+              <!-- 목표 대비 진행 바 -->
+              <div class="progress-section">
+                <div class="progress-meta">
+                  <span>목표 대비 진행 현황</span>
+                  <span id="threshold-90-text" class="font-numeric"></span>
+                </div>
+                <div class="progress-track">
+                  <div id="bar-current" class="progress-fill-current"></div>
+                  <div id="bar-additional" class="progress-fill-additional"></div>
+                  <div
+                    class="progress-marker-90"
+                    title="목표 근접 기준 (90%)"
+                    aria-hidden="true"
+                  ></div>
+                </div>
+                <div class="progress-legend">
+                  <span class="legend-item">
+                    <span
+                      class="legend-swatch"
+                      style="background-color: #1e293b"
+                    ></span>
+                    현재 달성 매출
+                  </span>
+                  <span class="legend-item">
+                    <span
+                      class="legend-swatch"
+                      style="background-color: #2563eb"
+                    ></span>
+                    추가 계약 매출
+                  </span>
+                  <span class="legend-item">
+                    <span class="legend-line"></span>
+                    목표 근접 기준(90%)
+                  </span>
+                </div>
+              </div>
+
+              <!-- 세부 내역 -->
+              <div class="breakdown-list">
+                <div class="breakdown-row">
+                  <span class="breakdown-label">월 목표 매출</span>
+                  <span
+                    id="detail-target"
+                    class="breakdown-val is-target font-numeric"
+                  ></span>
+                </div>
+                <div class="breakdown-row">
+                  <span class="breakdown-label">현재 달성 매출</span>
+                  <span
+                    id="detail-current"
+                    class="breakdown-val font-numeric"
+                  ></span>
+                </div>
+                <div class="breakdown-row">
+                  <span class="breakdown-label">추가 계약 매출</span>
+                  <span
+                    id="detail-additional"
+                    class="breakdown-val is-add font-numeric"
+                  ></span>
+                </div>
+                <div class="breakdown-row">
+                  <span class="breakdown-label is-strong">예상 총매출</span>
+                  <span
+                    id="detail-total"
+                    class="breakdown-val is-total font-numeric"
+                  ></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- 최근 판정 내역 (기록이 있을 때만 표시) -->
+      <section id="history-section" class="history-card hidden">
+        <div class="history-header">
+          <h2 class="history-title">최근 판정 내역</h2>
+          <button
+            type="button"
+            id="clear-history-btn"
+            class="btn-ghost btn-ghost-danger"
+          >
+            <svg
+              class="icon"
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M3 6h18" />
+              <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />
+              <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />
+            </svg>
+            <span>내역 삭제</span>
+          </button>
+        </div>
+        <div class="table-scroll">
+          <table class="history-table">
+            <thead>
+              <tr>
+                <th>시각</th>
+                <th class="text-right">월 목표 매출</th>
+                <th class="text-right">현재 달성 매출</th>
+                <th class="text-right">추가 계약 매출</th>
+                <th class="text-right">예상 총매출</th>
+                <th class="text-right">부족분</th>
+                <th>판정</th>
+              </tr>
+            </thead>
+            <tbody id="history-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      (function () {
+        var HISTORY_STORAGE_KEY = 'sales_evaluator_history';
+
+        var form = document.getElementById('sales-form');
+        var monthlyTargetInput = document.getElementById('monthly-target');
+        var currentSalesInput = document.getElementById('current-sales');
+        var additionalContractInput = document.getElementById(
+          'additional-contract'
+        );
+        var resetBtn = document.getElementById('reset-btn');
+        var clearHistoryBtn = document.getElementById('clear-history-btn');
+
+        var achievementRateEl = document.getElementById('achievement-rate');
+        var emptyStateEl = document.getElementById('empty-state');
+        var errorStateEl = document.getElementById('error-state');
+        var resultStateEl = document.getElementById('result-state');
+
+        var verdictBannerEl = document.getElementById('verdict-banner');
+        var expectedTotalValueEl = document.getElementById(
+          'expected-total-value'
+        );
+        var judgmentIconEl = document.getElementById('judgment-icon');
+        var judgmentLabelEl = document.getElementById('judgment-label');
+        var shortfallMessageEl = document.getElementById('shortfall-message');
+
+        var threshold90TextEl = document.getElementById('threshold-90-text');
+        var barCurrentEl = document.getElementById('bar-current');
+        var barAdditionalEl = document.getElementById('bar-additional');
+
+        var detailTargetEl = document.getElementById('detail-target');
+        var detailCurrentEl = document.getElementById('detail-current');
+        var detailAdditionalEl = document.getElementById('detail-additional');
+        var detailTotalEl = document.getElementById('detail-total');
+
+        var historySectionEl = document.getElementById('history-section');
+        var historyTbodyEl = document.getElementById('history-tbody');
+
+        var historyList = loadHistory();
+
+        function loadHistory() {
+          try {
+            var saved = localStorage.getItem(HISTORY_STORAGE_KEY);
+            if (!saved) return [];
+            var parsed = JSON.parse(saved);
+            return Array.isArray(parsed) ? parsed : [];
+          } catch (e) {
+            return [];
+          }
+        }
+
+        function saveHistory(items) {
+          try {
+            localStorage.setItem(HISTORY_STORAGE_KEY, JSON.stringify(items));
+          } catch (e) {
+            // 저장소 접근이 제한된 환경에서는 무시
+          }
+        }
+
+        function formatAmount(value) {
+          var normalized = Math.round(value * 10000) / 10000;
+          return normalized.toLocaleString('ko-KR', {
+            maximumFractionDigits: 2,
+          });
+        }
+
+        function parseNumericInput(raw) {
+          var trimmed = String(raw).trim().replace(/,/g, '');
+          if (trimmed === '') {
+            return null;
+          }
+          var parsed = Number(trimmed);
+          if (!Number.isFinite(parsed) || parsed < 0) {
+            return null;
+          }
+          return parsed;
+        }
+
+        function evaluateSales(
+          monthlyTarget,
+          currentSales,
+          additionalContract
+        ) {
+          var expectedTotal =
+            Math.round((currentSales + additionalContract) * 10000) / 10000;
+
+          var judgment;
+          if (expectedTotal >= monthlyTarget) {
+            judgment = '목표 달성';
+          } else if (expectedTotal * 10 >= monthlyTarget * 9) {
+            judgment = '목표 근접';
+          } else {
+            judgment = '목표 미달';
+          }
+
+          var shortfall =
+            judgment === '목표 달성'
+              ? 0
+              : Math.max(
+                  0,
+                  Math.round((monthlyTarget - expectedTotal) * 10000) / 10000
+                );
+
+          var achievementRate =
+            monthlyTarget === 0
+              ? 100
+              : Math.round((expectedTotal / monthlyTarget) * 1000) / 10;
+
+          return {
+            monthlyTarget: monthlyTarget,
+            currentSales: currentSales,
+            additionalContract: additionalContract,
+            expectedTotal: expectedTotal,
+            judgment: judgment,
+            shortfall: shortfall,
+            achievementRate: achievementRate,
+          };
+        }
+
+        function createJudgmentSvg(judgment, size) {
+          var svgNS = 'http://www.w3.org/2000/svg';
+          var svg = document.createElementNS(svgNS, 'svg');
+          svg.setAttribute('class', 'icon');
+          svg.setAttribute('width', String(size));
+          svg.setAttribute('height', String(size));
+          svg.setAttribute('viewBox', '0 0 24 24');
+          svg.setAttribute('fill', 'none');
+          svg.setAttribute('stroke-width', '2');
+          svg.setAttribute('stroke-linecap', 'round');
+          svg.setAttribute('stroke-linejoin', 'round');
+          svg.setAttribute('aria-hidden', 'true');
+
+          if (judgment === '목표 달성') {
+            svg.setAttribute('stroke', '#047857');
+            var circle = document.createElementNS(svgNS, 'circle');
+            circle.setAttribute('cx', '12');
+            circle.setAttribute('cy', '12');
+            circle.setAttribute('r', '10');
+            var check = document.createElementNS(svgNS, 'path');
+            check.setAttribute('d', 'm9 12 2 2 4-4');
+            svg.appendChild(circle);
+            svg.appendChild(check);
+          } else if (judgment === '목표 근접') {
+            svg.setAttribute('stroke', '#b45309');
+            var p1 = document.createElementNS(svgNS, 'polyline');
+            p1.setAttribute('points', '22 7 13.5 15.5 8.5 10.5 2 17');
+            var p2 = document.createElementNS(svgNS, 'polyline');
+            p2.setAttribute('points', '16 7 22 7 22 13');
+            svg.appendChild(p1);
+            svg.appendChild(p2);
+          } else {
+            svg.setAttribute('stroke', '#b91c1c');
+            var tri = document.createElementNS(svgNS, 'path');
+            tri.setAttribute(
+              'd',
+              'm21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z'
+            );
+            var l1 = document.createElementNS(svgNS, 'path');
+            l1.setAttribute('d', 'M12 9v4');
+            var l2 = document.createElementNS(svgNS, 'path');
+            l2.setAttribute('d', 'M12 17h.01');
+            svg.appendChild(tri);
+            svg.appendChild(l1);
+            svg.appendChild(l2);
+          }
+
+          return svg;
+        }
+
+        function showEmptyState() {
+          emptyStateEl.classList.remove('hidden');
+          errorStateEl.classList.add('hidden');
+          resultStateEl.classList.add('hidden');
+          achievementRateEl.classList.add('hidden');
+        }
+
+        function showErrorState() {
+          emptyStateEl.classList.add('hidden');
+          errorStateEl.classList.remove('hidden');
+          resultStateEl.classList.add('hidden');
+          achievementRateEl.classList.add('hidden');
+        }
+
+        function showResultState(res) {
+          emptyStateEl.classList.add('hidden');
+          errorStateEl.classList.add('hidden');
+          resultStateEl.classList.remove('hidden');
+
+          achievementRateEl.textContent =
+            '달성률 ' + res.achievementRate.toFixed(1) + '%';
+          achievementRateEl.classList.remove('hidden');
+
+          expectedTotalValueEl.textContent = formatAmount(res.expectedTotal);
+
+          verdictBannerEl.classList.remove(
+            'is-achieved',
+            'is-near',
+            'is-short'
+          );
+          judgmentLabelEl.classList.remove(
+            'text-achieved',
+            'text-near',
+            'text-short'
+          );
+
+          if (res.judgment === '목표 달성') {
+            verdictBannerEl.classList.add('is-achieved');
+            judgmentLabelEl.classList.add('text-achieved');
+          } else if (res.judgment === '목표 근접') {
+            verdictBannerEl.classList.add('is-near');
+            judgmentLabelEl.classList.add('text-near');
+          } else {
+            verdictBannerEl.classList.add('is-short');
+            judgmentLabelEl.classList.add('text-short');
+          }
+
+          judgmentIconEl.innerHTML = '';
+          judgmentIconEl.appendChild(createJudgmentSvg(res.judgment, 24));
+          judgmentLabelEl.textContent = res.judgment;
+
+          if (res.judgment === '목표 달성') {
+            shortfallMessageEl.textContent = '';
+            shortfallMessageEl.classList.add('hidden');
+          } else {
+            shortfallMessageEl.textContent =
+              '목표까지 ' + formatAmount(res.shortfall) + '만원 부족';
+            shortfallMessageEl.classList.remove('hidden');
+          }
+
+          var threshold90 =
+            Math.round(res.monthlyTarget * 0.9 * 10000) / 10000;
+          threshold90TextEl.textContent =
+            '기준선: 목표의 90% (' + formatAmount(threshold90) + '만원)';
+
+          var currentRatio =
+            res.monthlyTarget === 0
+              ? 100
+              : Math.min(100, (res.currentSales / res.monthlyTarget) * 100);
+          var additionalRatio =
+            res.monthlyTarget === 0
+              ? 0
+              : Math.min(
+                  Math.max(0, 100 - currentRatio),
+                  (res.additionalContract / res.monthlyTarget) * 100
+                );
+
+          barCurrentEl.style.width = currentRatio + '%';
+          barAdditionalEl.style.left = currentRatio + '%';
+          barAdditionalEl.style.width = additionalRatio + '%';
+
+          detailTargetEl.textContent = formatAmount(res.monthlyTarget) + '만원';
+          detailCurrentEl.textContent = formatAmount(res.currentSales) + '만원';
+          detailAdditionalEl.textContent =
+            '+ ' + formatAmount(res.additionalContract) + '만원';
+          detailTotalEl.textContent = formatAmount(res.expectedTotal) + '만원';
+        }
+
+        function renderHistory() {
+          if (!historyList.length) {
+            historySectionEl.classList.add('hidden');
+            historyTbodyEl.innerHTML = '';
+            return;
+          }
+
+          historySectionEl.classList.remove('hidden');
+          historyTbodyEl.innerHTML = '';
+
+          for (var i = 0; i < historyList.length; i++) {
+            var entry = historyList[i];
+            var tr = document.createElement('tr');
+
+            var tdTime = document.createElement('td');
+            tdTime.className = 'font-numeric history-time';
+            tdTime.textContent = entry.evaluatedAt;
+            tr.appendChild(tdTime);
+
+            var tdTarget = document.createElement('td');
+            tdTarget.className = 'text-right font-numeric';
+            tdTarget.textContent = formatAmount(entry.monthlyTarget) + '만원';
+            tr.appendChild(tdTarget);
+
+            var tdCurrent = document.createElement('td');
+            tdCurrent.className = 'text-right font-numeric';
+            tdCurrent.textContent = formatAmount(entry.currentSales) + '만원';
+            tr.appendChild(tdCurrent);
+
+            var tdAdditional = document.createElement('td');
+            tdAdditional.className = 'text-right font-numeric';
+            tdAdditional.textContent =
+              formatAmount(entry.additionalContract) + '만원';
+            tr.appendChild(tdAdditional);
+
+            var tdTotal = document.createElement('td');
+            tdTotal.className = 'text-right font-numeric';
+            tdTotal.style.fontWeight = '600';
+            tdTotal.textContent = formatAmount(entry.expectedTotal) + '만원';
+            tr.appendChild(tdTotal);
+
+            var tdShortfall = document.createElement('td');
+            tdShortfall.className = 'text-right font-numeric';
+            tdShortfall.style.color = '#475569';
+            tdShortfall.textContent =
+              entry.judgment === '목표 달성'
+                ? '-'
+                : formatAmount(entry.shortfall) + '만원 부족';
+            tr.appendChild(tdShortfall);
+
+            var tdJudgment = document.createElement('td');
+            var statusSpan = document.createElement('span');
+            statusSpan.className =
+              'history-status ' +
+              (entry.judgment === '목표 달성'
+                ? 'text-achieved'
+                : entry.judgment === '목표 근접'
+                  ? 'text-near'
+                  : 'text-short');
+            statusSpan.appendChild(createJudgmentSvg(entry.judgment, 14));
+            statusSpan.appendChild(document.createTextNode(entry.judgment));
+            tdJudgment.appendChild(statusSpan);
+            tr.appendChild(tdJudgment);
+
+            historyTbodyEl.appendChild(tr);
+          }
+        }
+
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+
+          var monthlyTarget = parseNumericInput(monthlyTargetInput.value);
+          var currentSales = parseNumericInput(currentSalesInput.value);
+          var additionalContract = parseNumericInput(
+            additionalContractInput.value
+          );
+
+          if (
+            monthlyTarget === null ||
+            currentSales === null ||
+            additionalContract === null
+          ) {
+            showErrorState();
+            return;
+          }
+
+          var res = evaluateSales(
+            monthlyTarget,
+            currentSales,
+            additionalContract
+          );
+          showResultState(res);
+
+          var now = new Date();
+          var timeLabel = now.toLocaleTimeString('ko-KR', {
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit',
+            hour12: false,
+          });
+
+          var newEntry = {
+            monthlyTarget: res.monthlyTarget,
+            currentSales: res.currentSales,
+            additionalContract: res.additionalContract,
+            expectedTotal: res.expectedTotal,
+            judgment: res.judgment,
+            shortfall: res.shortfall,
+            achievementRate: res.achievementRate,
+            evaluatedAt: timeLabel,
+          };
+
+          historyList = [newEntry].concat(historyList).slice(0, 8);
+          saveHistory(historyList);
+          renderHistory();
+        });
+
+        resetBtn.addEventListener('click', function () {
+          monthlyTargetInput.value = '';
+          currentSalesInput.value = '';
+          additionalContractInput.value = '';
+          showEmptyState();
+        });
+
+        clearHistoryBtn.addEventListener('click', function () {
+          historyList = [];
+          saveHistory(historyList);
+          renderHistory();
+        });
+
+        renderHistory();
+      })();
+    </script>
   </body>
 </html>
-
